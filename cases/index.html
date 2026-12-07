@@ -80,6 +80,12 @@ html{scroll-padding-top:100px}
 @media(max-width:1150px){.header .header-inner{width:calc(100% - 64px)}.header .brand-suffix{display:none}.header .site-menu{gap:22px}}
 @media(max-width:800px){html{scroll-padding-top:85px}.header .header-inner{width:calc(100% - 40px);height:72px}.header .brand img{width:155px}.header .menu-toggle{display:flex;align-items:center;justify-content:center;flex-direction:row;gap:18px;color:#f3f1e9;background:none;border:1px solid #77806a;padding:6px 12px;font-size:12px;width:auto;height:auto;line-height:1.8}.header .menu-toggle span{display:inline;font-size:18px;width:auto;height:auto;background:none}.header .site-menu{display:none;position:absolute;left:0;right:0;top:72px;padding:18px 24px 24px;background:#171b18;border-bottom:1px solid #6b765c;flex-direction:column;align-items:stretch;gap:0}.header .site-menu.open{display:flex;gap:0}.header .site-menu a{padding:12px;font-size:14px}.header .site-menu .nav-cta{margin-top:10px;display:flex;justify-content:center}}
 @media(max-width:400px){.header .header-inner{width:calc(100% - 36px)}.header .brand img{width:146px}}
+
+/* Optical sizing: uppercase Latin glyphs are shorter than CJK glyphs at the same CSS font size.
+   Match the perceived height of the homepage's 12px desktop / 14px mobile menu labels.
+   Only the four portfolio section links are affected. */
+header.site-header nav#site-menu > a:not(.nav-contact){font-size:15px}
+@media(max-width:800px){header.site-header nav#site-menu > a:not(.nav-contact){font-size:17px}}
 </style>
 
 <link rel="stylesheet" href="/assets/site-header.css?v=20261208-unified1">
