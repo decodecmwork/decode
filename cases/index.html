@@ -63,6 +63,23 @@
 /* Cleaner section rhythm after removing purely decorative icons. */
 .process-rail h3{margin-top:18px}
 @media(max-width:650px){.process-rail h3{margin-top:19px}}
+
+/* Match the official DECODE homepage navigation dimensions and typography.
+   Preserve CASES-specific menu labels, anchors and content. */
+.header{background:#171b18;color:#f3f1e9;border-bottom:1px solid #ffffff1c;backdrop-filter:none;font-family:"Microsoft JhengHei","PingFang TC",sans-serif;line-height:1.8}
+.header .header-inner{width:calc(100% - 112px);max-width:1320px;margin:auto;height:86px;display:flex;align-items:center;justify-content:space-between}
+.header .brand{display:flex;align-items:center;gap:18px}
+.header .brand img{display:block;width:166px;height:auto;max-height:42px;object-fit:contain}
+.header .brand-suffix{display:block;font-size:11px;font-weight:400;letter-spacing:2px;border-left:1px solid #ffffff40;padding-left:18px;color:inherit;white-space:nowrap}
+.header .site-menu{display:flex;align-items:center;gap:27px;position:static;padding:0;background:none;border:0;flex-direction:row}
+.header .site-menu a{font-size:12px;font-weight:400;letter-spacing:normal;color:inherit;white-space:nowrap;line-height:1.8}
+.header .site-menu a:hover{color:#d7b77f}
+.header .site-menu .nav-cta{border:1px solid #bfa57385;padding:9px 15px;min-width:0;width:auto;color:inherit}
+.header .menu-toggle{display:none}
+html{scroll-padding-top:100px}
+@media(max-width:1150px){.header .header-inner{width:calc(100% - 64px)}.header .brand-suffix{display:none}.header .site-menu{gap:22px}}
+@media(max-width:800px){html{scroll-padding-top:85px}.header .header-inner{width:calc(100% - 40px);height:72px}.header .brand img{width:155px}.header .menu-toggle{display:flex;align-items:center;justify-content:center;flex-direction:row;gap:18px;color:#f3f1e9;background:none;border:1px solid #77806a;padding:6px 12px;font-size:12px;width:auto;height:auto;line-height:1.8}.header .menu-toggle span{display:inline;font-size:18px;width:auto;height:auto;background:none}.header .site-menu{display:none;position:absolute;left:0;right:0;top:72px;padding:18px 24px 24px;background:#171b18;border-bottom:1px solid #6b765c;flex-direction:column;align-items:stretch;gap:0}.header .site-menu.open{display:flex;gap:0}.header .site-menu a{padding:12px;font-size:14px}.header .site-menu .nav-cta{margin-top:10px;display:flex;justify-content:center}}
+@media(max-width:400px){.header .header-inner{width:calc(100% - 36px)}.header .brand img{width:146px}}
 </style>
 
 </head>
@@ -71,7 +88,7 @@
 <header class="header" id="top">
   <div class="container header-inner">
     <a href="/" class="brand" aria-label="DECODE 官網首頁"><img src="/assets/decode-rose-gold.svg" alt="DECODE"><span class="brand-suffix">方解策略行銷</span></a>
-    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu"><span></span><span></span><span class="sr-only">開啟選單</span></button>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu">選單 <span aria-hidden="true">＋</span></button>
     <nav id="site-menu" class="site-menu" aria-label="作品集導覽">
       <a href="#capabilities">OUR SERVICES</a><a href="#process">OUR PROCESS</a><a href="#works">SELECTED WORKS</a><a href="#motion">AI MOTION</a><a class="nav-cta" href="#inquiry">開始合作</a>
     </nav>
