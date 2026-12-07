@@ -1,0 +1,4 @@
+User-agent: *
+Disallow:
+
+Sitemap: https://decode.com.tw/sitemap.xml
