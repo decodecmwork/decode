@@ -30,3 +30,17 @@
 @media(max-width:400px){.site-header .wrap{width:calc(100% - 36px)}.site-header .brand-logo{width:146px}}
 html{scroll-padding-top:106px}
 @media(max-width:800px){html{scroll-padding-top:85px}}
+
+/* Insights footer: match the official homepage footer, including responsive layout. */
+footer.site-footer{background:#171b18;color:#9ca493;border-top:1px solid #ffffff20;padding:28px 0;font-family:"Microsoft JhengHei","PingFang TC",sans-serif;font-size:16px;font-weight:400;line-height:1.8;letter-spacing:normal}
+footer.site-footer .wrap.footer-inner{max-width:1320px;width:calc(100% - 112px);margin:auto;display:flex;align-items:center;justify-content:space-between;gap:20px}
+footer.site-footer .brand{display:flex;align-items:center;gap:18px}
+footer.site-footer .brand img.brand-logo{display:block;width:136px;height:auto;max-height:42px;object-fit:contain}
+footer.site-footer .brand span.brand-zh{display:inline;font-size:9px;letter-spacing:2px;border-left:1px solid #ffffff40;padding-left:18px;white-space:normal}
+footer.site-footer .footer-inner>span,footer.site-footer .footer-inner>a:last-child{font-size:9px;letter-spacing:.5px}
+footer.site-footer .footer-privacy-links{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+footer.site-footer .footer-privacy-links a,footer.site-footer .footer-privacy-links button{color:inherit;background:none;border:0;padding:0;cursor:pointer;font-family:inherit;font-size:11px;font-weight:400;letter-spacing:.2px;line-height:1.7}
+footer.site-footer .footer-privacy-links a:hover,footer.site-footer .footer-privacy-links button:hover{color:#d7b77f}
+@media(max-width:1150px){footer.site-footer .wrap.footer-inner{width:calc(100% - 64px)}footer.site-footer .brand span.brand-zh{display:none}}
+@media(max-width:800px){footer.site-footer .wrap.footer-inner{width:calc(100% - 40px);flex-wrap:wrap;gap:20px}footer.site-footer .footer-inner>span{order:3;width:100%}footer.site-footer .brand span.brand-zh{display:block}footer.site-footer .brand img.brand-logo{width:130px}footer.site-footer .footer-privacy-links{justify-content:center;gap:15px}}
+@media(max-width:400px){footer.site-footer .wrap.footer-inner{width:calc(100% - 36px)}}
