@@ -1,13 +1,17 @@
-/* Shared centered footer group for DECODE homepage and Insights. */
-footer .wrap.footer-inner{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:20px}
+/* Shared centered footer group: override page-specific footer layout consistently. */
+footer .wrap.footer-inner,footer.site-footer .wrap.footer-inner{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;justify-content:stretch;gap:20px;max-width:1320px;width:calc(100% - 112px);margin:auto}
 footer .footer-inner>.brand{justify-self:start}
 footer .footer-inner>a:last-child{justify-self:end;white-space:nowrap}
-footer .footer-center{display:flex;align-items:center;justify-content:center;gap:24px;flex-wrap:wrap;text-align:center}
-footer .footer-center>.footer-copyright{font-size:9px;letter-spacing:.5px;white-space:nowrap}
-footer .footer-center>.footer-privacy-links{justify-content:center}
+footer .footer-inner>.footer-center{display:flex;align-items:center;justify-content:center;justify-self:center;gap:24px;flex-wrap:nowrap;text-align:center;font-family:"Microsoft JhengHei","PingFang TC",sans-serif;font-weight:400;line-height:1.8;letter-spacing:normal;margin:0;padding:0}
+footer .footer-center>.footer-copyright{font-size:9px;letter-spacing:.5px;white-space:nowrap;margin:0}
+footer .footer-center>.footer-privacy-links,footer.site-footer .footer-center>.footer-privacy-links{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:nowrap;margin:0;padding:0}
+footer .footer-center>.footer-privacy-links a,footer .footer-center>.footer-privacy-links button{font-family:inherit;font-size:11px;font-weight:400;line-height:1.7;letter-spacing:.2px;white-space:nowrap;margin:0;padding:0}
+@media(max-width:1150px){footer .wrap.footer-inner,footer.site-footer .wrap.footer-inner{width:calc(100% - 64px)}}
 @media(max-width:800px){
-footer .wrap.footer-inner{grid-template-columns:minmax(0,1fr) auto;row-gap:20px}
+footer .wrap.footer-inner,footer.site-footer .wrap.footer-inner{width:calc(100% - 40px);grid-template-columns:minmax(0,1fr) auto;row-gap:20px}
 footer .footer-inner>.brand{grid-column:1;grid-row:1}
 footer .footer-inner>a:last-child{grid-column:2;grid-row:1}
-footer .footer-center{grid-column:1/-1;grid-row:2;justify-self:center;gap:12px 20px}
+footer .footer-inner>.footer-center{grid-column:1/-1;grid-row:2;justify-self:center;gap:12px 20px;flex-wrap:wrap;max-width:100%}
+footer .footer-center>.footer-privacy-links,footer.site-footer .footer-center>.footer-privacy-links{gap:15px;flex-wrap:wrap}
 }
+@media(max-width:400px){footer .wrap.footer-inner,footer.site-footer .wrap.footer-inner{width:calc(100% - 36px)}}
