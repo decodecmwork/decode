@@ -85,9 +85,9 @@ html{scroll-padding-top:100px}
 
 <link rel="stylesheet" href="/assets/site-header.css?v=20261208-unified1">
 <style>
-/* CASES only: warm dark-brown navigation, preserving the shared header dimensions. */
-header.site-header#top{background:#211e19}
-@media(max-width:800px){header.site-header#top nav#site-menu{background:#211e19}}
+/* CASES: match the hero's dark edge and warm central glow, keeping the shared header geometry. */
+header.site-header#top{--cases-header-bg:linear-gradient(90deg,#11120f 0%,#151513 20%,#1c1a18 40%,#211e1a 60%,#1b1917 80%,#151513 100%);background:#151513;background:var(--cases-header-bg)}
+@media(max-width:800px){header.site-header#top nav#site-menu{background:#151513;background:var(--cases-header-bg)}}
 </style>
 </head>
 <body>
