@@ -150,3 +150,7 @@ blockquote{font-family:inherit;font-weight:500;letter-spacing:-1px;line-height:1
 .quote-section .creative-point .point-body{font-size:clamp(16px,1.75vw,24px);line-height:1.9;color:var(--ink);font-weight:400;letter-spacing:0;margin:15px 0 20px}
 .quote-section .creative-point .point-conclusion{color:#687052}
 @media(max-width:800px){.quote-section .creative-point .point-body{margin:12px 0 16px}.quote-section .creative-point{font-size:clamp(23px,5.7vw,28px)}}
+
+/* Service heading: connect the brand challenge to DECODE solutions. */
+#services .service-heading .service-intro{font-size:18px;color:#535b50;line-height:1.8;margin:20px 0 0;max-width:760px;text-wrap:pretty}
+@media(max-width:800px){#services .service-heading .service-intro{font-size:16px;margin-top:16px}}
