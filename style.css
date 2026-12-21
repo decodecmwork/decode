@@ -131,8 +131,10 @@ blockquote{font-family:inherit;font-weight:500;letter-spacing:-1px;line-height:1
 #approach .section-intro{max-width:680px;line-height:2.05}
 #services .service-list article{grid-template-columns:38px minmax(0,1.1fr) minmax(0,1.45fr) minmax(105px,.5fr);gap:24px}
 #services .service-list h3{font-size:clamp(18px,1.55vw,21px);line-height:1.65}
-#services .service-list p{line-height:1.8}
-#services .service-list p strong{font-weight:600;color:#46513e}
+#services .service-list p{font-size:16px;line-height:1.75}
+#services .service-list p strong{display:block;font-size:18px;font-weight:600;line-height:1.5;color:#46513e;margin-bottom:4px}
+#services .service-list p>br{display:none}
+@media(max-width:800px){#services .service-list p{font-size:15px}#services .service-list p strong{font-size:17px}}
 #ai h2{font-size:clamp(27px,2.9vw,40px);line-height:1.55;letter-spacing:-.8px}
 #ai .muted{max-width:500px;line-height:1.95}
 #ai .ai-capabilities h3{line-height:1.6}
