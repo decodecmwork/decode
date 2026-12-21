@@ -124,3 +124,27 @@ blockquote{font-family:inherit;font-weight:500;letter-spacing:-1px;line-height:1
 /* CASES official portfolio entry */
 .ai-portfolio-link{margin-top:27px}
 .ai-portfolio-link .button{min-width:190px}
+
+
+/* DECODE 2026-12-21: approved homepage V3 layout and typography. */
+#approach.section{padding-top:80px;padding-bottom:80px}
+#approach .section-intro{max-width:680px;line-height:2.05}
+#services .service-list article{grid-template-columns:38px minmax(0,1.1fr) minmax(0,1.45fr) minmax(105px,.5fr);gap:24px}
+#services .service-list h3{font-size:clamp(18px,1.55vw,21px);line-height:1.65}
+#services .service-list p{line-height:1.8}
+#services .service-list p strong{font-weight:600;color:#46513e}
+#ai h2{font-size:clamp(27px,2.9vw,40px);line-height:1.55;letter-spacing:-.8px}
+#ai .muted{max-width:500px;line-height:1.95}
+#ai .ai-capabilities h3{line-height:1.6}
+#ai .ai-review span{white-space:normal}
+#ai .ai-gallery figcaption{flex-wrap:wrap}
+@media(max-width:1150px){#services .service-list article{grid-template-columns:30px minmax(0,1fr) minmax(0,1.4fr);gap:18px}}
+@media(max-width:800px){#approach.section{padding:65px 0}#services .service-list article{grid-template-columns:28px minmax(0,1fr);gap:9px 14px}#services .service-list h3{font-size:19px}#ai h2{font-size:32px}.quote-section blockquote{font-size:28px}}
+@media(max-width:400px){#ai h2{font-size:27px}}
+
+/* V3 creative point: question, answer, memorable conclusion. */
+.quote-section .creative-point span{display:block}
+.quote-section .creative-point .point-question{color:var(--ink)}
+.quote-section .creative-point .point-body{font-size:clamp(16px,1.75vw,24px);line-height:1.9;color:var(--ink);font-weight:400;letter-spacing:0;margin:15px 0 20px}
+.quote-section .creative-point .point-conclusion{color:#687052}
+@media(max-width:800px){.quote-section .creative-point .point-body{margin:12px 0 16px}.quote-section .creative-point{font-size:clamp(23px,5.7vw,28px)}}
