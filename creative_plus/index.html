@@ -15,11 +15,11 @@ header.site-header{position:sticky;top:0;z-index:50;background:var(--dark);color
 
 /* Creative+ V1.1: editorial triptych, vertical alignment and report mockup */
 .hero-visual{display:block;padding:7px;background:#20211d}
-.hero-triptych{display:grid;grid-template-columns:1fr 1.28fr 1fr;gap:5px;align-items:stretch;min-width:0}
+.hero-triptych{display:grid;grid-template-columns:1fr 1.69fr 1fr;gap:5px;align-items:stretch;min-width:0}
 .hero-shot{position:relative;min-width:0;aspect-ratio:9/19;overflow:hidden;background:#282721}
 .hero-shot.jewelry{aspect-ratio:auto}
 .hero-shot video,.hero-shot img{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover}
-.hero-shot.jewelry img{object-position:50% 50%}
+.hero-shot.jewelry img{object-fit:contain;object-position:50% 50%;background:#181611}
 .hero-shot video{object-position:50% 42%}
 .hero-caption{align-items:center;font-size:11px;padding:10px 5px 3px}
 .motion-toggle{background:none;border:1px solid #bfa5738a;color:#d5b889;font-size:11px;padding:4px 9px;cursor:pointer;white-space:nowrap}
