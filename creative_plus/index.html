@@ -156,6 +156,33 @@ header.site-header nav a.nav-contact{margin-top:10px;display:flex;justify-conten
  .hero-v12 .material-icon{width:18px;height:18px;flex-basis:18px}
 }
 @media(max-width:350px){.hero-v12 h1{font-size:35px}.hero-v12 .hero-materials ul{grid-template-columns:repeat(2,minmax(0,1fr))}.hero-v12 .hero-materials>strong{font-size:16px}}
+/* CREATIVE+ V1.3 — retain the exact approved art and native image proportions. */
+.hero-v12{background:#100e0c;padding:36px 0 27px}
+.hero-v12:before{background:radial-gradient(ellipse at 66% 53%,#261f18 0%,#15120f 46%,#100e0c 77%)}
+.hero-v12 .hero-grid{grid-template-columns:minmax(0,.85fr) minmax(0,1.3fr);gap:26px}
+.hero-v12 .hero-copy{padding:10px 0;align-self:center}
+.hero-v12 .hero-matrix{margin:0;width:100%;max-width:none;min-width:0;aspect-ratio:1076/872;display:block;align-self:center;position:relative;overflow:hidden;
+  mask-image:linear-gradient(to right,transparent 0%,black 11%,black 98%,transparent 100%),linear-gradient(to bottom,transparent 0%,black 2%,black 98%,transparent 100%);
+  mask-composite:intersect;
+  -webkit-mask-image:linear-gradient(to right,transparent 0%,black 11%,black 98%,transparent 100%),linear-gradient(to bottom,transparent 0%,black 2%,black 98%,transparent 100%);
+  -webkit-mask-composite:source-in}
+.hero-v12 .hero-matrix img{position:absolute;top:0;left:-66.914498%;width:166.914498%;max-width:none;height:auto;aspect-ratio:auto;object-fit:contain;display:block;mask-image:none;-webkit-mask-image:none}
+.hero-v12 .hero-values span{max-width:100%;font-size:clamp(10px,.82vw,12px)}
+.hero-v12 .hero-materials{margin-top:23px}
+#intel .report-grid{grid-template-columns:minmax(0,1.03fr) minmax(0,1fr)}
+#intel .report-v12.report-visual{padding:0;box-shadow:none;overflow:visible;margin:0;min-width:0}
+#intel .report-v12 img{width:100%;max-width:100%;height:auto;aspect-ratio:auto;display:block;object-fit:contain}
+@media(max-width:1150px) and (min-width:851px){
+ .hero-v12 .hero-grid{grid-template-columns:minmax(0,.95fr) minmax(0,1.2fr);gap:18px}
+ .hero-v12 h1{font-size:clamp(37px,4.5vw,52px)}
+}
+@media(max-width:850px){
+ .hero-v12 .hero-grid{grid-template-columns:minmax(0,1fr);gap:24px}
+ .hero-v12 .hero-matrix{max-width:680px;justify-self:center}
+ .hero-v12 .hero-copy{padding:0}
+ #intel .report-grid{grid-template-columns:minmax(0,1fr)}
+ #intel .report-v12.report-visual{max-width:720px;margin-inline:auto}
+}
 </style></head><body>
 <a class="skip" href="#main">跳至主要內容</a>
 <header class="site-header" id="top"><div class="wrap nav-inner"><a class="brand" href="https://decode.com.tw/" aria-label="DECODE 首頁"><img class="brand-logo" src="/assets/decode-rose-gold.svg" alt="DECODE"><span class="brand-zh">方解策略行銷</span></a><button class="menu-button" aria-expanded="false" aria-controls="navigation">選單 <span aria-hidden="true">＋</span></button><nav id="navigation" aria-label="主要導覽"><a href="#fit">適合對象</a><a href="#materials">六類素材</a><a href="#pricing" aria-current="page">訂閱方案</a><a href="#difference">服務差異</a><a href="#intel">競品月報</a><a href="#faq">常見問題</a><a class="nav-contact" href="#contact">合作洽詢</a></nav></div></header>
@@ -171,7 +198,7 @@ header.site-header nav a.nav-contact{margin-top:10px;display:flex;justify-conten
         <div class="actions"><a class="button" href="#pricing">查閱訂閱方案&nbsp; ↓</a><a class="button outline" href="#materials">探索六類素材</a></div>
       </div>
       <figure class="hero-matrix">
-        <img src="assets/hero-creative-matrix.webp" alt="DECODE 多元創意展示：香氛商品廣告、時尚品牌形象、社群圖文、商品影音、電商促銷與會員行銷版型" width="1070" height="672" fetchpriority="high" decoding="async">
+        <img src="assets/hero-approved-reference-v13.webp" alt="DECODE 多元創意展示：香氛商品廣告、時尚品牌形象、社群圖文、商品影音、電商促銷與會員行銷版型" width="1796" height="992" fetchpriority="high" decoding="async">
       </figure>
     </div>
     <div class="hero-materials">
@@ -215,7 +242,7 @@ header.site-header nav a.nav-contact{margin-top:10px;display:flex;justify-conten
 <div class="why-row"><h3>以媒體思維做創意</h3><p>從受眾及平台溝通情境出發；GROWTH 提供 1 個、PRO 提供 2 個廣告溝通切角建議，便於既有投放團隊測試</p></div>
 <div class="why-row"><h3>六類素材整合配置</h3><p>從社群、品牌視覺、電商、LINE，到廣告與 AI 影音，一次規劃跨平台的內容需求，並維持視覺一致</p></div>
 <div class="why-row"><h3>讓市場觀察回到創意</h3><p>PRO 額外包含每月 1 個指定競品品牌的素材月報，從公開素材萃取溝通線索，提出下月創意方向</p></div></div></div></section>
-<section class="section sand" id="intel"><div class="wrap report-grid"><div><figure class="report-visual report-v12" aria-label="美容保養產業的競品素材月報版型示意"><img src="assets/competitor-report-v12.webp" alt="DECODE 競品素材月報示意：封面與四張東方女性美容保養廣告、產品、CTA、素材觀察與創意方向" width="1400" height="933" loading="lazy" decoding="async"></figure><p class="quiet" style="margin-top:12px">示意僅呈現報告結構、虛擬商品及分析方向，不代表真實競品、投放成效或固定交付數量</p></div><div><p class="kicker">CREATIVE INTEL / PRO</p><h2>不只製作素材，<br>也理解市場正在怎麼溝通</h2><p class="lead">每月選定 1 個競品品牌，從公開廣告與社群素材觀察市場溝通動向，提供可以延伸到下月素材規劃的創意建議</p><ul class="report-list"><li><b>觀察範圍</b><span>約定截稿日前 30 天；公開 Meta、Google、社群、官網與電商資訊</span></li><li><b>素材樣本</b><span>最多 15 件可查素材，標記平台、形式、來源與觀察日期</span></li><li><b>分析面向</b><span>視覺風格、主打賣點、促銷方式與行動呼籲</span></li><li><b>交付成果</b><span>每期提供 1 份 PDF 競品素材分析報告，並提供後續創意方向建議</span></li></ul><div class="report-offer"><b>PRO 方案內含｜不扣素材額度</b><span>ESSENTIAL / GROWTH 訂戶可加購，每品牌每期 NT$4,800 未稅</span></div><p class="quiet" style="margin-top:12px">使用公開資訊，資料不足時列明限制；不提供完整投放清單、廣告預算、點擊率、ROAS 或即時監測</p></div></div></section>
+<section class="section sand" id="intel"><div class="wrap report-grid"><div><figure class="report-visual report-v12" aria-label="美容保養產業的競品素材月報版型示意"><img src="assets/competitor-report-original-v13.webp" alt="DECODE 競品素材月報示意：封面與四張東方女性美容保養廣告、產品、CTA、素材觀察與創意方向" width="1536" height="1024" loading="lazy" decoding="async"></figure><p class="quiet" style="margin-top:12px">示意僅呈現報告結構、虛擬商品及分析方向，不代表真實競品、投放成效或固定交付數量</p></div><div><p class="kicker">CREATIVE INTEL / PRO</p><h2>不只製作素材，<br>也理解市場正在怎麼溝通</h2><p class="lead">每月選定 1 個競品品牌，從公開廣告與社群素材觀察市場溝通動向，提供可以延伸到下月素材規劃的創意建議</p><ul class="report-list"><li><b>觀察範圍</b><span>約定截稿日前 30 天；公開 Meta、Google、社群、官網與電商資訊</span></li><li><b>素材樣本</b><span>最多 15 件可查素材，標記平台、形式、來源與觀察日期</span></li><li><b>分析面向</b><span>視覺風格、主打賣點、促銷方式與行動呼籲</span></li><li><b>交付成果</b><span>每期提供 1 份 PDF 競品素材分析報告，並提供後續創意方向建議</span></li></ul><div class="report-offer"><b>PRO 方案內含｜不扣素材額度</b><span>ESSENTIAL / GROWTH 訂戶可加購，每品牌每期 NT$4,800 未稅</span></div><p class="quiet" style="margin-top:12px">使用公開資訊，資料不足時列明限制；不提供完整投放清單、廣告預算、點擊率、ROAS 或即時監測</p></div></div></section>
 <section class="section"><div class="wrap"><div class="head"><p class="kicker">HOW IT WORKS</p><h2>每月合作，從需求到交付</h2></div><div class="steps"><article class="step"><b>01 / PLAN</b><h3>確認當期行銷需求</h3><p>提供品牌資料、主推商品、受眾、檔期及上線日期，由專人協助規劃</p></article><article class="step"><b>02 / CREATE</b><h3>確認素材清單再製作</h3><p>確認尺寸、文案、素材額度及交期，經雙方同意後依排程開始製作</p></article><article class="step"><b>03 / DELIVER</b><h3>依上線順序分批交付</h3><p>提供初稿集中回覆，依方案進行小修，定稿後交付正式成品</p></article></div></div></section>
 <section class="section sand" id="faq"><div class="wrap"><div class="head" style="text-align:center"><p class="kicker">FAQ</p><h2>合作前，你可能想知道</h2></div><div class="faq">
 <details><summary>需要簽長約嗎？訂閱會自動扣款嗎？</summary><p>每期合作一個月，月費全額預付並書面確認起訖日。不綁長約、不自動扣款；未續訂即當期結束，可於續訂前調整方案</p></details>
