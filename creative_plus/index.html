@@ -183,7 +183,93 @@ header.site-header nav a.nav-contact{margin-top:10px;display:flex;justify-conten
  #intel .report-grid{grid-template-columns:minmax(0,1fr)}
  #intel .report-v12.report-visual{max-width:720px;margin-inline:auto}
 }
-</style></head><body>
+/* V1.4: left-aligned value group, genuine A4 report mockup, official shared footer. */
+.hero-v12 .hero-values{
+  grid-template-columns:repeat(3,auto);justify-content:start;width:max-content;max-width:100%;
+}
+.hero-v12 .hero-values li{padding:0 clamp(14px,1.55vw,24px);align-items:center;text-align:center}
+.hero-v12 .hero-values li:first-child{padding-left:0}
+.hero-v12 .hero-values li:last-child{padding-right:0}
+.hero-v12 .hero-values span{white-space:nowrap}
+@media(max-width:1150px){
+  .hero-v12 .hero-values{grid-template-columns:repeat(3,minmax(0,1fr));width:100%;max-width:440px}
+  .hero-v12 .hero-values li{padding:0 6px}
+  .hero-v12 .hero-values span{white-space:normal}
+}
+
+/* The mockup is made of two individual portrait A4 sheets, not a squashed raster. */
+#intel .report-a4-stage{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;gap:2.6%;
+  background:linear-gradient(142deg,#c8bdad 0%,#e8e1d6 27%,#d6cbbd 48%,#eee8df 68%,#bbb09f 100%);
+  padding:6.2% 5.3%;margin:0;isolation:isolate;overflow:hidden;
+}
+#intel .report-a4-paper{
+  position:relative;align-self:center;width:100%;min-width:0;aspect-ratio:210/297;
+  container-type:inline-size;overflow:hidden;
+  box-shadow:0 9px 19px #2a211a38,0 1px 2px #31271944;border:1px solid #ece5d55c;
+}
+#intel .report-a4-cover{
+  color:#e9d7b9;background:#171614;
+  background-image:radial-gradient(ellipse at 93% 70%,#c8a67510,transparent 67%),linear-gradient(145deg,#100f0e 5%,#24211d 58%,#11100e 100%);
+  transform:rotate(-1.5deg);z-index:1;
+}
+#intel .report-a4-cover:before{
+  content:"";position:absolute;inset:-18% -36% -18% -50%;z-index:0;pointer-events:none;
+  background:radial-gradient(ellipse at 13% 43%,transparent 53%,#b9976020 56%,#d5b57e70 56.8%,#e8c98eaa 57.4%,#fff0bdab 57.9%,#bf8e5070 58.6%,#8c6a332a 59.9%,transparent 62%);
+  transform:rotate(-32deg);
+}
+#intel .report-a4-cover:after{
+  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:linear-gradient(154deg,transparent 57%,#a47b3917 74%,#d9c0910d 80%,transparent 92%);
+}
+#intel .report-a4-cover .cover-logo{position:absolute;z-index:2;top:9%;left:9%;width:49%;height:auto;object-fit:contain}
+#intel .report-a4-cover .cover-copy{position:absolute;z-index:2;top:29%;left:9%;right:7%;}
+#intel .report-a4-cover .cover-title{font-family:Georgia,"Times New Roman",serif;font-size:8.4cqw;font-weight:500;line-height:1.12;letter-spacing:-.035em;color:#f1e6d6;display:block}
+#intel .report-a4-cover .cover-title span{color:#d6b67c}
+#intel .report-a4-cover .cover-zh{font-size:5.4cqw;letter-spacing:.055em;line-height:1.4;margin-top:6%;font-weight:600;color:#e3c288}
+#intel .report-a4-cover .cover-rule{width:15%;height:1px;background:#d8b87c;margin-top:8%}
+#intel .report-a4-cover .cover-subtitle{font-size:3.25cqw;line-height:1.65;margin-top:6%;letter-spacing:.04em;color:#e8decb;}
+#intel .report-a4-cover .cover-footer{position:absolute;z-index:2;bottom:6%;left:9%;right:5%;font-size:2.65cqw;line-height:1.4;letter-spacing:.065em;color:#d5b985;white-space:nowrap}
+#intel .report-a4-analysis{
+  color:#302d28;background:linear-gradient(130deg,#fffcf5,#f2ede4);border-color:#fffdf6;
+  transform:rotate(1.5deg);z-index:2;
+}
+#intel .report-a4-analysis .analysis-head{position:absolute;top:4.5%;left:6%;right:6%;border-bottom:1px solid #c8b8a1;padding-bottom:2.3%}
+#intel .report-a4-analysis .analysis-title{font-size:4.45cqw;font-weight:700;letter-spacing:.015em;line-height:1.32}
+#intel .report-a4-analysis .analysis-kicker{font-size:2.45cqw;letter-spacing:.12em;line-height:1.4;color:#817362;margin-top:1.2%}
+#intel .report-a4-ads{position:absolute;top:14.4%;left:6%;right:6%;height:auto;aspect-ratio:1/1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:1.4%}
+#intel .report-a4-ad{position:relative;overflow:hidden;min-width:0;min-height:0;background-color:#d7d3ca;background-image:url('assets/competitor-skincare-ads-v14.webp');background-size:200% 200%;background-repeat:no-repeat}
+#intel .report-a4-ad:nth-child(1){background-position:left top}
+#intel .report-a4-ad:nth-child(2){background-position:right top}
+#intel .report-a4-ad:nth-child(3){background-position:left bottom}
+#intel .report-a4-ad:nth-child(4){background-position:right bottom}
+#intel .report-a4-ad:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#191c2940,transparent 67%);pointer-events:none}
+#intel .report-a4-ad .ad-headline{position:absolute;z-index:1;left:6%;top:9%;font-weight:600;line-height:1.2;color:#fff;text-shadow:0 1px 3px #17171877;font-size:3.8cqw}
+#intel .report-a4-ad .ad-cta{position:absolute;z-index:1;left:6%;bottom:11%;padding:2% 4%;background:#faf6ed;color:#342d25;font-size:2.0cqw;font-family:Arial,sans-serif;font-weight:700;line-height:1.3}
+#intel .report-a4-insights{position:absolute;left:6%;right:6%;top:78.9%;bottom:5%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5%;border-top:1px solid #c8b8a1;padding-top:3%}
+#intel .report-a4-insights>div+div{border-left:1px solid #c8b8a1;padding-left:7%}
+#intel .report-a4-insights b{font-size:3.3cqw;font-weight:700;line-height:1.3;display:block;margin-bottom:5%;color:#2c2925}
+#intel .report-a4-insights p{font-size:2.5cqw;line-height:1.65;color:#4f473d;white-space:nowrap}
+#intel .report-a4-insights p:before{content:"✓";color:#a18453;margin-right:4%}
+@media(max-width:850px){
+ #intel .report-a4-stage{max-width:720px;margin-inline:auto}
+}
+
+/* Homepage footer base style; positioning uses the official shared footer CSS. */
+footer{background:#171b18;color:#9ca493;border-top:1px solid #ffffff20;padding:28px 0;font-family:"Microsoft JhengHei","PingFang TC",sans-serif;font-size:13px;line-height:1.8}
+footer .footer-inner{align-items:center;justify-content:space-between}
+footer .footer-inner .brand{display:flex;align-items:center;flex-shrink:0;gap:18px}
+footer .footer-inner .brand-logo{display:block;width:136px;height:auto;max-height:42px;object-fit:contain}
+footer .footer-inner .brand-zh{display:block;font-size:9px;letter-spacing:2px;border-left:1px solid #ffffff40;padding-left:18px;white-space:nowrap}
+footer .footer-inner>a:last-child{font-size:9px;letter-spacing:.5px}
+footer .footer-privacy-links a,footer .footer-privacy-links button{color:inherit;background:none;border:0;padding:0;cursor:pointer;font-size:11px;letter-spacing:.2px;line-height:1.7}
+footer .footer-privacy-links a:hover,footer .footer-privacy-links button:hover,footer a:hover{color:#d7b77f}
+@media(max-width:800px){footer .footer-inner .brand-logo{width:130px}}
+@media(min-width:801px) and (max-width:1150px){footer .footer-inner .brand-zh{display:none}}
+@media(max-width:359px){footer .footer-inner .brand{gap:10px}footer .footer-inner .brand-zh{padding-left:10px;letter-spacing:1px}}
+</style>
+<link rel="stylesheet" href="/assets/site-footer.css?v=20261208-center2">
+</head><body>
 <a class="skip" href="#main">跳至主要內容</a>
 <header class="site-header" id="top"><div class="wrap nav-inner"><a class="brand" href="https://decode.com.tw/" aria-label="DECODE 首頁"><img class="brand-logo" src="/assets/decode-rose-gold.svg" alt="DECODE"><span class="brand-zh">方解策略行銷</span></a><button class="menu-button" aria-expanded="false" aria-controls="navigation">選單 <span aria-hidden="true">＋</span></button><nav id="navigation" aria-label="主要導覽"><a href="#fit">適合對象</a><a href="#materials">六類素材</a><a href="#pricing" aria-current="page">訂閱方案</a><a href="#difference">服務差異</a><a href="#intel">競品月報</a><a href="#faq">常見問題</a><a class="nav-contact" href="#contact">合作洽詢</a></nav></div></header>
 <main id="main">
@@ -242,7 +328,28 @@ header.site-header nav a.nav-contact{margin-top:10px;display:flex;justify-conten
 <div class="why-row"><h3>以媒體思維做創意</h3><p>從受眾及平台溝通情境出發；GROWTH 提供 1 個、PRO 提供 2 個廣告溝通切角建議，便於既有投放團隊測試</p></div>
 <div class="why-row"><h3>六類素材整合配置</h3><p>從社群、品牌視覺、電商、LINE，到廣告與 AI 影音，一次規劃跨平台的內容需求，並維持視覺一致</p></div>
 <div class="why-row"><h3>讓市場觀察回到創意</h3><p>PRO 額外包含每月 1 個指定競品品牌的素材月報，從公開素材萃取溝通線索，提出下月創意方向</p></div></div></div></section>
-<section class="section sand" id="intel"><div class="wrap report-grid"><div><figure class="report-visual report-v12" aria-label="美容保養產業的競品素材月報版型示意"><img src="assets/competitor-report-original-v13.webp" alt="DECODE 競品素材月報示意：封面與四張東方女性美容保養廣告、產品、CTA、素材觀察與創意方向" width="1536" height="1024" loading="lazy" decoding="async"></figure><p class="quiet" style="margin-top:12px">示意僅呈現報告結構、虛擬商品及分析方向，不代表真實競品、投放成效或固定交付數量</p></div><div><p class="kicker">CREATIVE INTEL / PRO</p><h2>不只製作素材，<br>也理解市場正在怎麼溝通</h2><p class="lead">每月選定 1 個競品品牌，從公開廣告與社群素材觀察市場溝通動向，提供可以延伸到下月素材規劃的創意建議</p><ul class="report-list"><li><b>觀察範圍</b><span>約定截稿日前 30 天；公開 Meta、Google、社群、官網與電商資訊</span></li><li><b>素材樣本</b><span>最多 15 件可查素材，標記平台、形式、來源與觀察日期</span></li><li><b>分析面向</b><span>視覺風格、主打賣點、促銷方式與行動呼籲</span></li><li><b>交付成果</b><span>每期提供 1 份 PDF 競品素材分析報告，並提供後續創意方向建議</span></li></ul><div class="report-offer"><b>PRO 方案內含｜不扣素材額度</b><span>ESSENTIAL / GROWTH 訂戶可加購，每品牌每期 NT$4,800 未稅</span></div><p class="quiet" style="margin-top:12px">使用公開資訊，資料不足時列明限制；不提供完整投放清單、廣告預算、點擊率、ROAS 或即時監測</p></div></div></section>
+<section class="section sand" id="intel"><div class="wrap report-grid"><div><figure class="report-visual report-a4-stage" role="img" aria-label="兩頁直式 A4 競品素材月報示意。左側是 DECODE 黑金封面，右側是四張東方女性美容保養廣告、產品、行動呼籲與分析方向。">
+  <div class="report-a4-paper report-a4-cover" aria-hidden="true">
+    <img class="cover-logo" src="/assets/decode-rose-gold.svg" alt="">
+    <div class="cover-copy">
+      <span class="cover-title">COMPETITOR<br><span>CREATIVE<br>REPORT</span></span>
+      <p class="cover-zh">競品素材月報</p>
+      <div class="cover-rule"></div>
+      <p class="cover-subtitle">美容保養產業<br>創意素材觀察與趨勢分析</p>
+    </div>
+    <span class="cover-footer">STRATEGY × CONTENT × GROWTH</span>
+  </div>
+  <div class="report-a4-paper report-a4-analysis" aria-hidden="true">
+    <div class="analysis-head"><p class="analysis-title">素材觀察與創意方向</p><p class="analysis-kicker">BEAUTY SKINCARE / CREATIVE INSIGHTS</p></div>
+    <div class="report-a4-ads">
+      <div class="report-a4-ad"><span class="ad-headline">長效保濕<br>水潤光澤</span><span class="ad-cta">SHOP NOW</span></div>
+      <div class="report-a4-ad"><span class="ad-headline">溫和修護<br>穩定膚況</span><span class="ad-cta">SHOP NOW</span></div>
+      <div class="report-a4-ad"><span class="ad-headline">亮白透光<br>提亮膚色</span><span class="ad-cta">SHOP NOW</span></div>
+      <div class="report-a4-ad"><span class="ad-headline">淨透升級<br>細緻膚觸</span><span class="ad-cta">SHOP NOW</span></div>
+    </div>
+    <div class="report-a4-insights"><div><b>市場觀察重點</b><p>熱門溝通主題</p><p>主要素材形式</p><p>投放趨勢洞察</p></div><div><b>下月創意建議</b><p>換季保濕需求</p><p>強化使用情境</p><p>測試短影音切角</p></div></div>
+  </div>
+</figure><p class="quiet" style="margin-top:12px">示意僅呈現報告結構、虛擬商品及分析方向，不代表真實競品報告內容</p></div><div><p class="kicker">CREATIVE INTEL / PRO</p><h2>不只製作素材，<br>也理解市場正在怎麼溝通</h2><p class="lead">每月選定 1 個競品品牌，從公開廣告與社群素材觀察市場溝通動向，提供可以延伸到下月素材規劃的創意建議</p><ul class="report-list"><li><b>觀察範圍</b><span>約定截稿日前 30 天；公開 Meta、Google、社群、官網與電商資訊</span></li><li><b>素材樣本</b><span>最多 15 件可查素材，標記平台、形式、來源與觀察日期</span></li><li><b>分析面向</b><span>視覺風格、主打賣點、促銷方式與行動呼籲</span></li><li><b>交付成果</b><span>每期提供 1 份 PDF 競品素材分析報告，並提供後續創意方向建議</span></li></ul><div class="report-offer"><b>PRO 方案內含｜不扣素材額度</b><span>ESSENTIAL / GROWTH 訂戶可加購，每品牌每期 NT$4,800 未稅</span></div><p class="quiet" style="margin-top:12px">使用公開資訊，資料不足時列明限制；不提供完整投放清單、廣告預算、點擊率、ROAS 或即時監測</p></div></div></section>
 <section class="section"><div class="wrap"><div class="head"><p class="kicker">HOW IT WORKS</p><h2>每月合作，從需求到交付</h2></div><div class="steps"><article class="step"><b>01 / PLAN</b><h3>確認當期行銷需求</h3><p>提供品牌資料、主推商品、受眾、檔期及上線日期，由專人協助規劃</p></article><article class="step"><b>02 / CREATE</b><h3>確認素材清單再製作</h3><p>確認尺寸、文案、素材額度及交期，經雙方同意後依排程開始製作</p></article><article class="step"><b>03 / DELIVER</b><h3>依上線順序分批交付</h3><p>提供初稿集中回覆，依方案進行小修，定稿後交付正式成品</p></article></div></div></section>
 <section class="section sand" id="faq"><div class="wrap"><div class="head" style="text-align:center"><p class="kicker">FAQ</p><h2>合作前，你可能想知道</h2></div><div class="faq">
 <details><summary>需要簽長約嗎？訂閱會自動扣款嗎？</summary><p>每期合作一個月，月費全額預付並書面確認起訖日。不綁長約、不自動扣款；未續訂即當期結束，可於續訂前調整方案</p></details>
@@ -256,7 +363,7 @@ header.site-header nav a.nav-contact{margin-top:10px;display:flex;justify-conten
 <details><summary>如何處理交期延誤或提前終止？</summary><p>因 DECODE 延誤的已排定項目免費順延；如品牌延遲資料或審稿，雙方另訂交期與可完成範圍。提前終止應書面提出，依已完成及已開工項目與已發生第三方費用結算，以正式報價單為準</p></details>
 </div></div></section>
 <section class="section dark" id="contact"><div class="wrap contact-grid"><div><p class="kicker">LET'S TALK</p><h2>這個月，<br>品牌需要哪些素材？</h2><p class="lead">不確定哪一個方案適合？告訴我們目前的品牌需求，我們會回覆建議方案、素材配置與首批交期</p><div class="actions"><a class="button" href="mailto:contact@decode.com.tw?subject=CREATIVE%2B%20%E5%93%81%E7%89%8C%E5%89%B5%E6%84%8F%E8%A8%82%E9%96%B1%E6%B4%BD%E8%A9%A2">Email 合作洽詢</a><a class="button outline" href="https://decode.com.tw/cases/">查看創意作品集</a></div></div><div class="brief"><h3>請提供以下三項資料</h3><ol><li>品牌官網或社群連結</li><li>主推產品與想呈現的內容形式</li><li>近期行銷檔期或主要溝通目標</li></ol><a href="mailto:contact@decode.com.tw">contact@decode.com.tw</a></div></div></section>
-</main><footer><div class="wrap footer-inner"><a href="https://decode.com.tw/"><img src="/assets/decode-rose-gold.svg" alt="DECODE"></a><span>© 2026 DECODE 方解策略行銷</span><div class="footlinks"><a href="https://decode.com.tw/">返回 DECODE 官網</a><button type="button" class="cookie-settings" data-cookie-settings>Cookie 設定</button><a href="https://decode.com.tw/privacy.html">隱私權政策</a><a href="#top">回到頂端 ↑</a></div></div></footer><aside class="decode-consent" id="decode-consent-banner" role="region" aria-labelledby="decode-consent-title" hidden>
+</main><footer><div class="wrap footer-inner"><a class="brand" href="https://decode.com.tw/" aria-label="返回 DECODE 官網"><img class="brand-logo" src="/assets/decode-rose-gold.svg" alt="DECODE"><span class="brand-zh">方解策略行銷</span></a><div class="footer-center"><span class="footer-copyright">© 2026 DECODE 方解策略行銷</span><div class="footer-privacy-links"><a href="/privacy.html">隱私權政策</a><button type="button" data-cookie-settings>Cookie 設定</button></div></div><a href="#top">回到頂端 ↑</a></div></footer><aside class="decode-consent" id="decode-consent-banner" role="region" aria-labelledby="decode-consent-title" hidden>
   <div class="decode-consent-copy">
     <div class="decode-consent-kicker">PRIVACY &amp; COOKIE</div>
     <h2 id="decode-consent-title">您的隱私，由您決定</h2>
