@@ -89,11 +89,97 @@ header.site-header nav a.nav-contact{margin-top:10px;display:flex;justify-conten
 .decode-consent-reject:hover{background:#343632}
 .decode-consent-accept:hover{background:#efce96}
 @keyframes consent-enter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}@media(max-width:800px){.decode-consent{bottom:12px;right:12px;width:calc(100% - 24px);max-height:calc(100dvh - 24px);padding:19px 19px 20px;gap:17px}.decode-consent h2{font-size:18px}.decode-consent p{font-size:12px}.decode-consent-actions button{font-size:12px}}@media(max-width:360px){.decode-consent-actions{flex-direction:column}}@media(prefers-reduced-motion:reduce){.decode-consent{animation:none}}
+
+/* CREATIVE+ V1.2 — approved campaign matrix and competitor report artwork */
+.hero-v12{position:relative;padding:48px 0 27px;background:#11100e;isolation:isolate;overflow:hidden}
+.hero-v12:before{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 72% 38%,#35291d 0%,#1c1713 41%,#11100e 73%)}
+.hero-v12 .hero-grid{grid-template-columns:minmax(0,.85fr) minmax(0,1.35fr);gap:10px;min-height:0;align-items:center}
+.hero-v12 .hero-copy{position:relative;z-index:2;padding:4px 0 10px;min-width:0}
+.hero-v12 .kicker{font-family:"Microsoft JhengHei","PingFang TC",sans-serif;letter-spacing:.25em;font-size:clamp(17px,1.7vw,25px);font-weight:500;line-height:1.35;margin:0 0 18px;color:#e1bf83}
+.hero-v12 h1{font-family:"Microsoft JhengHei","PingFang TC",sans-serif;font-size:clamp(44px,4.65vw,72px);font-weight:500;line-height:1.18;letter-spacing:-.025em;color:#f5f2eb;margin:0;white-space:nowrap}
+.hero-v12 h1 .gold{color:#e7c68d;margin-top:4px}
+.hero-v12 .lead{font-size:clamp(16px,1.5vw,22px);font-weight:400;line-height:1.65;letter-spacing:.045em;color:#f1eee7;margin:24px 0 0}
+.hero-v12 .hero-values{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));list-style:none;padding:0;margin:27px 0 0;max-width:530px}
+.hero-v12 .hero-values li{min-width:0;padding:0 10px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:3px}
+.hero-v12 .hero-values li:first-child{padding-left:0}
+.hero-v12 .hero-values li+li{border-left:1px solid #d5b88954}
+.hero-v12 .hero-values svg{color:#e1bd82;width:30px;height:30px;margin-bottom:5px}
+.hero-v12 .hero-values strong{font-size:clamp(15px,1.23vw,18px);font-weight:500;line-height:1.55;color:#f0ede6;white-space:nowrap}
+.hero-v12 .hero-values span{font-size:clamp(10px,.83vw,13px);line-height:1.4;color:#c5bdb0}
+.hero-v12 .actions{gap:14px;margin-top:30px}
+.hero-v12 .button{padding:12px 22px;background:#dcb97c;border-color:#dcb97c;color:#16120e;min-height:49px;white-space:nowrap}
+.hero-v12 .button.outline{background:transparent;border-color:#e1bd82;color:#f6eee1}
+.hero-v12 .button:hover{background:#edcf9b;color:#16120e}
+.hero-v12 .hero-matrix{min-width:0;margin:0 -56px 0 -10px;position:relative;align-self:stretch;display:flex;align-items:center}
+.hero-v12 .hero-matrix img{width:100%;height:auto;display:block;object-fit:contain;mask-image:linear-gradient(to right,transparent 0%,#000 8%,#000 100%);-webkit-mask-image:linear-gradient(to right,transparent 0%,#000 8%,#000 100%)}
+.hero-v12 .hero-materials{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:19px;border-top:1px solid #b49b6c7d;margin-top:26px;padding:20px 0 0}
+.hero-v12 .hero-materials>strong{font-size:clamp(16px,1.4vw,22px);font-weight:500;letter-spacing:.035em;color:#e7c68d;border-right:1px solid #b49b6c7d;padding-right:20px;white-space:nowrap;line-height:1.5}
+.hero-v12 .hero-materials ul{display:flex;align-items:center;justify-content:space-between;gap:12px;list-style:none;padding:0;margin:0}
+.hero-v12 .hero-materials li{display:flex;gap:7px;align-items:center;font-size:clamp(11px,1vw,14px);color:#f0eae0;white-space:nowrap}
+.hero-v12 .material-icon{width:22px;height:22px;flex:0 0 22px;color:#e1bd82}
+.report-v12.report-visual{display:block;padding:0;background:transparent;transform:none;overflow:hidden;box-shadow:0 6px 24px #30291e14}
+.report-v12 img{width:100%;height:auto;display:block;aspect-ratio:1400/933;object-fit:contain}
+@media(max-width:1150px){
+ .hero-v12 .hero-grid{grid-template-columns:minmax(0,.95fr) minmax(0,1.25fr);gap:8px}
+ .hero-v12 .hero-matrix{margin-right:-32px}
+ .hero-v12 .hero-materials{grid-template-columns:1fr;gap:13px}
+ .hero-v12 .hero-materials>strong{border:0;padding:0}
+ .hero-v12 .hero-materials ul{justify-content:flex-start;gap:18px;flex-wrap:wrap}
+ .hero-v12 .hero-values li{padding-inline:6px}
+ .hero-v12 .hero-values span{font-size:11px}
+}
+@media(max-width:850px){
+ .hero-v12{padding:36px 0 24px}
+ .hero-v12 .hero-grid{grid-template-columns:minmax(0,1fr);gap:20px}
+ .hero-v12 .hero-copy{padding:0}
+ .hero-v12 h1{font-size:clamp(39px,8.3vw,61px);letter-spacing:-.03em}
+ .hero-v12 .kicker{font-size:20px;margin-bottom:14px}
+ .hero-v12 .lead{font-size:17px;margin-top:19px}
+ .hero-v12 .hero-values{max-width:560px;margin-top:25px}
+ .hero-v12 .hero-values li{padding-inline:8px}
+ .hero-v12 .hero-values span{font-size:11px}
+ .hero-v12 .actions{margin-top:23px}
+ .hero-v12 .hero-matrix{margin:0;max-width:750px;justify-self:center;width:100%}
+ .hero-v12 .hero-matrix img{mask-image:none;-webkit-mask-image:none}
+ .hero-v12 .hero-materials{margin-top:13px;padding-top:17px}
+ .hero-v12 .hero-materials>strong{font-size:18px;white-space:normal}
+ .hero-v12 .hero-materials ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 6px}
+ .hero-v12 .hero-materials li{font-size:12px;gap:6px;white-space:normal}
+}
+@media(max-width:480px){
+ .hero-v12 .hero-values strong{font-size:15px}
+ .hero-v12 .hero-values span{font-size:10px}
+ .hero-v12 .hero-values svg{width:27px;height:27px}
+ .hero-v12 .actions{gap:10px}
+ .hero-v12 .button{min-height:46px;padding:11px 12px;font-size:13px}
+ .hero-v12 .hero-materials li{font-size:11px}
+ .hero-v12 .material-icon{width:18px;height:18px;flex-basis:18px}
+}
+@media(max-width:350px){.hero-v12 h1{font-size:35px}.hero-v12 .hero-materials ul{grid-template-columns:repeat(2,minmax(0,1fr))}.hero-v12 .hero-materials>strong{font-size:16px}}
 </style></head><body>
 <a class="skip" href="#main">跳至主要內容</a>
 <header class="site-header" id="top"><div class="wrap nav-inner"><a class="brand" href="https://decode.com.tw/" aria-label="DECODE 首頁"><img class="brand-logo" src="/assets/decode-rose-gold.svg" alt="DECODE"><span class="brand-zh">方解策略行銷</span></a><button class="menu-button" aria-expanded="false" aria-controls="navigation">選單 <span aria-hidden="true">＋</span></button><nav id="navigation" aria-label="主要導覽"><a href="#fit">適合對象</a><a href="#materials">六類素材</a><a href="#pricing" aria-current="page">訂閱方案</a><a href="#difference">服務差異</a><a href="#intel">競品月報</a><a href="#faq">常見問題</a><a class="nav-contact" href="#contact">合作洽詢</a></nav></div></header>
 <main id="main">
-<section class="hero dark"><div class="wrap"><div class="hero-grid"><div><p class="kicker">DECODE / CREATIVE+</p><h1>投放持續進行，<br>素材卻跟不上？<span class="gold">讓創意跟上行銷節奏</span></h1><p class="lead">品牌創意素材訂閱制｜從每月行銷需求與溝通策略出發，彈性配置六類素材，讓社群、電商與廣告內容持續更新</p><div class="actions"><a class="button" href="#pricing">查看訂閱方案&nbsp; ↓</a><a class="button outline" href="#materials">探索六類素材</a></div></div><figure class="hero-visual"><div class="hero-triptych"><div class="hero-shot"><video class="hero-video" muted loop playsinline preload="metadata" poster="assets/city-poster.jpg" aria-label="City in Motion 時尚人物影片"><source src="assets/city.mp4" type="video/mp4"></video></div><div class="hero-shot jewelry"><img src="assets/jewelry-cover.webp" alt="DECODE Fine Jewelry 香檳金光影珠寶廣告"></div><div class="hero-shot"><video class="hero-video" muted loop playsinline preload="metadata" poster="assets/everyday-poster.jpg" aria-label="Everyday Forward 男士時尚人物影片"><source src="assets/everyday.mp4" type="video/mp4"></video></div></div><figcaption class="hero-caption"><span>DECODE 自主創意示範</span><button type="button" class="motion-toggle" aria-pressed="false">播放影片</button></figcaption></figure></div><div class="hero-bottom"><span>STRATEGY × CONTENT × GROWTH</span></div></div></section>
+<section class="hero dark hero-v12" aria-labelledby="hero-headline">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <p class="kicker">CREATIVE+</p>
+        <h1 id="hero-headline">品牌創意素材<span class="gold">訂閱制</span></h1>
+        <p class="lead">以行銷策略為核心，<br>每月穩定產出多元高質感素材</p>
+        <ul class="hero-values" aria-label="三大核心價值"><li><svg class="hero-icon" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="13" r="8.5"/><circle cx="11" cy="13" r="4.8"/><path d="m11 13 10-10m-4.5 4.5V3l4-1v4.5h-4.5"/></svg><strong>策略規劃</strong><span>月度需求與溝通規劃</span></li><li><svg class="hero-icon" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 3 10 5-10 5L2 8l10-5Zm-10 9 10 5 10-5M2 16l10 5 10-5"/></svg><strong>創意製作</strong><span>多形式素材產出</span></li><li><svg class="hero-icon" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 20v-7h3v7m3 0V9h3v11m3 0V5h3v15M2 20h20M3 10l5-5 4 2 8-5m-5 0h5v5"/></svg><strong>判讀回饋</strong><span>素材觀察與建議（依方案）</span></li></ul>
+        <div class="actions"><a class="button" href="#pricing">查閱訂閱方案&nbsp; ↓</a><a class="button outline" href="#materials">探索六類素材</a></div>
+      </div>
+      <figure class="hero-matrix">
+        <img src="assets/hero-creative-matrix.webp" alt="DECODE 多元創意展示：香氛商品廣告、時尚品牌形象、社群圖文、商品影音、電商促銷與會員行銷版型" width="1070" height="672" fetchpriority="high" decoding="async">
+      </figure>
+    </div>
+    <div class="hero-materials">
+      <strong>六類素材・交給我們整合規劃</strong>
+      <ul aria-label="六類素材"><li><svg class="material-icon" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="m3 16 5-5 4 4 3-3 6 5"/><circle cx="16" cy="8" r="1.5"/></svg><span>社群圖文</span></li><li><svg class="material-icon" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 2 3 6 7 .9-5 4.8 1.2 6.8-6.2-3.2-6.2 3.2L7 13.7 2 8.9 9 8l3-6Z"/></svg><span>品牌形象</span></li><li><svg class="material-icon" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 3h3l3.2 12.1h10.5L22 6H6"/><circle cx="9" cy="20" r="1"/><circle cx="19" cy="20" r="1"/></svg><span>電商素材</span></li><li><svg class="material-icon" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>LINE 素材</span></li><li><svg class="material-icon" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 10v4h5l10 5V5L8 10H3Zm5 4 2 6h3l-2-5m9-7 2-2m-2 10 2 2M20 12h3"/></svg><span>數位廣告素材</span></li><li><svg class="material-icon" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m10 8 6 4-6 4V8Z"/></svg><span>AI 商業影音</span></li></ul>
+    </div>
+  </div>
+</section>
 <section class="section"><div class="wrap"><div class="head split"><div><p class="kicker">THE CHALLENGE</p><h2>品牌不是缺一張圖，<br>而是缺持續產出內容的能力</h2></div><p class="lead">你的行銷可能已經在運作，真正影響執行節奏的，是內容能否即時支援品牌與媒體需求</p></div><div class="pain-grid">
 <article class="pain"><h3>廣告需要不斷更新，素材卻做不完</h3><p>投放人員或代理商已有策略，卻來不及取得新的廣告素材，缺少可以測試的創意角度</p><p class="answer"><b>DECODE 解方</b>按檔期規劃素材與溝通方向，持續補充可運用的內容</p></article>
 <article class="pain"><h3>每個平台都需要不同內容</h3><p>社群、電商、LINE、數位廣告與影音各有規格，分別找廠商費時又難維持一致</p><p class="answer"><b>DECODE 解方</b>同一筆月費，依行銷任務彈性配置六類素材</p></article>
@@ -129,7 +215,7 @@ header.site-header nav a.nav-contact{margin-top:10px;display:flex;justify-conten
 <div class="why-row"><h3>以媒體思維做創意</h3><p>從受眾及平台溝通情境出發；GROWTH 提供 1 個、PRO 提供 2 個廣告溝通切角建議，便於既有投放團隊測試</p></div>
 <div class="why-row"><h3>六類素材整合配置</h3><p>從社群、品牌視覺、電商、LINE，到廣告與 AI 影音，一次規劃跨平台的內容需求，並維持視覺一致</p></div>
 <div class="why-row"><h3>讓市場觀察回到創意</h3><p>PRO 額外包含每月 1 個指定競品品牌的素材月報，從公開素材萃取溝通線索，提出下月創意方向</p></div></div></div></section>
-<section class="section sand" id="intel"><div class="wrap report-grid"><div><figure class="report-visual" aria-label="非真實品牌資料的競品素材月報版型示意"><div class="report-cover"><img src="/assets/decode-rose-gold.svg" alt="DECODE"><div class="title">COMPETITOR<br>CREATIVE<br>REPORT<span>競品素材月報</span></div><div style="font-size:10px;color:#d5b889">STRATEGY × CONTENT × GROWTH</div></div><div class="report-page"><h4>素材觀察與創意方向</h4><div class="report-mini"><img src="assets/report-ads.webp" alt="四張虛擬商品廣告示意：人物、產品、主標及行動呼籲" loading="lazy"></div><div class="report-insight"><p><b>觀察面向</b></p><p>視覺風格｜賣點｜促銷｜CTA</p><p><b>後續創意方向</b></p><p>從素材觀察延伸溝通角度與視覺企劃</p></div><p class="report-note">虛擬產品・版型示意</p></div></figure><p class="quiet" style="margin-top:12px">示意僅呈現報告結構，不代表真實競品或投放成效</p></div><div><p class="kicker">CREATIVE INTEL / PRO</p><h2>不只製作素材，<br>也理解市場正在怎麼溝通</h2><p class="lead">每月選定 1 個競品品牌，從公開廣告與社群素材觀察市場溝通動向，提供可以延伸到下月素材規劃的創意建議</p><ul class="report-list"><li><b>觀察範圍</b><span>約定截稿日前 30 天；公開 Meta、Google、社群、官網與電商資訊</span></li><li><b>素材樣本</b><span>最多 15 件可查素材，標記平台、形式、來源與觀察日期</span></li><li><b>分析面向</b><span>視覺風格、主打賣點、促銷方式與行動呼籲</span></li><li><b>交付成果</b><span>每期提供 1 份 PDF 競品素材分析報告，並提供後續創意方向建議</span></li></ul><div class="report-offer"><b>PRO 方案內含｜不扣素材額度</b><span>ESSENTIAL / GROWTH 訂戶可加購，每品牌每期 NT$4,800 未稅</span></div><p class="quiet" style="margin-top:12px">使用公開資訊，資料不足時列明限制；不提供完整投放清單、廣告預算、點擊率、ROAS 或即時監測</p></div></div></section>
+<section class="section sand" id="intel"><div class="wrap report-grid"><div><figure class="report-visual report-v12" aria-label="美容保養產業的競品素材月報版型示意"><img src="assets/competitor-report-v12.webp" alt="DECODE 競品素材月報示意：封面與四張東方女性美容保養廣告、產品、CTA、素材觀察與創意方向" width="1400" height="933" loading="lazy" decoding="async"></figure><p class="quiet" style="margin-top:12px">示意僅呈現報告結構、虛擬商品及分析方向，不代表真實競品、投放成效或固定交付數量</p></div><div><p class="kicker">CREATIVE INTEL / PRO</p><h2>不只製作素材，<br>也理解市場正在怎麼溝通</h2><p class="lead">每月選定 1 個競品品牌，從公開廣告與社群素材觀察市場溝通動向，提供可以延伸到下月素材規劃的創意建議</p><ul class="report-list"><li><b>觀察範圍</b><span>約定截稿日前 30 天；公開 Meta、Google、社群、官網與電商資訊</span></li><li><b>素材樣本</b><span>最多 15 件可查素材，標記平台、形式、來源與觀察日期</span></li><li><b>分析面向</b><span>視覺風格、主打賣點、促銷方式與行動呼籲</span></li><li><b>交付成果</b><span>每期提供 1 份 PDF 競品素材分析報告，並提供後續創意方向建議</span></li></ul><div class="report-offer"><b>PRO 方案內含｜不扣素材額度</b><span>ESSENTIAL / GROWTH 訂戶可加購，每品牌每期 NT$4,800 未稅</span></div><p class="quiet" style="margin-top:12px">使用公開資訊，資料不足時列明限制；不提供完整投放清單、廣告預算、點擊率、ROAS 或即時監測</p></div></div></section>
 <section class="section"><div class="wrap"><div class="head"><p class="kicker">HOW IT WORKS</p><h2>每月合作，從需求到交付</h2></div><div class="steps"><article class="step"><b>01 / PLAN</b><h3>確認當期行銷需求</h3><p>提供品牌資料、主推商品、受眾、檔期及上線日期，由專人協助規劃</p></article><article class="step"><b>02 / CREATE</b><h3>確認素材清單再製作</h3><p>確認尺寸、文案、素材額度及交期，經雙方同意後依排程開始製作</p></article><article class="step"><b>03 / DELIVER</b><h3>依上線順序分批交付</h3><p>提供初稿集中回覆，依方案進行小修，定稿後交付正式成品</p></article></div></div></section>
 <section class="section sand" id="faq"><div class="wrap"><div class="head" style="text-align:center"><p class="kicker">FAQ</p><h2>合作前，你可能想知道</h2></div><div class="faq">
 <details><summary>需要簽長約嗎？訂閱會自動扣款嗎？</summary><p>每期合作一個月，月費全額預付並書面確認起訖日。不綁長約、不自動扣款；未續訂即當期結束，可於續訂前調整方案</p></details>
@@ -156,8 +242,4 @@ header.site-header nav a.nav-contact{margin-top:10px;display:flex;justify-conten
 </aside>
 <script defer src="/consent.js?v=20261108-meta-official"></script><script>
 const button=document.querySelector('.menu-button'),navigation=document.getElementById('navigation');button.addEventListener('click',()=>{const open=button.getAttribute('aria-expanded')==='true';button.setAttribute('aria-expanded',String(!open));navigation.classList.toggle('open',!open);button.querySelector('span').textContent=open?'＋':'−'});navigation.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{button.setAttribute('aria-expanded','false');navigation.classList.remove('open');button.querySelector('span').textContent='＋'}));
-const videos=[...document.querySelectorAll('.hero-video')], motion=document.querySelector('.motion-toggle');
-const setMotion=async (play)=>{if(play){await Promise.allSettled(videos.map(v=>v.play()));}else{videos.forEach(v=>v.pause());}const playing=videos.some(v=>!v.paused);motion.textContent=playing?'暫停影片':'播放影片';motion.setAttribute('aria-pressed',String(playing));};
-motion.addEventListener('click',()=>setMotion(!videos.some(v=>!v.paused)));
-if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)setMotion(true);
 </script></body></html>
