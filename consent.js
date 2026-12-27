@@ -1,9 +1,14 @@
-/* DECODE consent manager — non-essential Meta Pixel is strictly opt-in. */
+/* DECODE consent manager — Meta Pixel, Google Analytics and LINE LAP are strictly opt-in. */
 (function () {
   'use strict';
 
   const PIXEL_ID = '1590538323116585';
-  const KEY = 'decode_tracking_consent_v2';
+  const KEY = 'decode_tracking_consent_v3';
+  const PREVIOUS_KEY = 'decode_tracking_consent_v2';
+  const LINE_TAG_ID = '671033e3-febb-47c1-ab03-7bac4740e14f';
+  const lineOnly = document.currentScript?.hasAttribute('data-line-only') === true;
+  let lineStarted = false;
+  const lineEventsSent = new Set();
   const VALID_FOR = 180 * 24 * 60 * 60 * 1000;
   // DECODE-owned GTM container. It loads strictly after new, explicit consent.
   // Existing Meta-only opt-ins must be reconfirmed for newly added Google analytics.
@@ -14,7 +19,12 @@
 
   function readChoice() {
     try {
-      const value = JSON.parse(window.localStorage.getItem(KEY) || 'null');
+      let value = JSON.parse(window.localStorage.getItem(KEY) || 'null');
+      // Previous refusals remain respected. Previous acceptances did not include LINE.
+      if (!value) {
+        const previous = JSON.parse(window.localStorage.getItem(PREVIOUS_KEY) || 'null');
+        if (previous?.status === 'rejected') value = previous;
+      }
       const age = Date.now() - Date.parse(value && value.updatedAt);
       if ((value && (value.status === 'accepted' || value.status === 'rejected')) &&
           Number.isFinite(age) && age >= 0 && age < VALID_FOR) {
@@ -29,7 +39,11 @@
       window.localStorage.setItem(KEY, JSON.stringify({
         status: value,
         updatedAt: new Date().toISOString(),
-        version: 1
+        version: 3
+      }));
+      // Prevent a cached older page from restoring a withdrawn consent.
+      if (value === 'rejected') window.localStorage.setItem(PREVIOUS_KEY, JSON.stringify({
+        status: 'rejected', updatedAt: new Date().toISOString(), version: 1
       }));
     } catch (_) { /* The choice still applies for this page view. */ }
   }
@@ -64,7 +78,7 @@
   });
 
   function startGoogleTagManager() {
-    if (!canTrack() || gtmStarted || !/^GTM-[A-Z0-9]+$/.test(GTM_CONTAINER_ID)) return;
+    if (lineOnly || !canTrack() || gtmStarted || !/^GTM-[A-Z0-9]+$/.test(GTM_CONTAINER_ID)) return;
     window.gtag('consent', 'update', {
       analytics_storage: 'granted',
       ad_storage: 'denied',
@@ -97,7 +111,7 @@
   }
 
   function startPixel() {
-    if (!canTrack() || pixelStarted) return;
+    if (lineOnly || !canTrack() || pixelStarted) return;
     // No Facebook script, pixel initialization, or PageView before explicit consent.
     if (typeof window.fbq === 'function') {
       // Refuse to initialize a second Pixel if an external integration already did so.
@@ -128,6 +142,55 @@
     }
   }
 
+  function removeLineStorage() {
+    const isLineKey = name => /^(?:__lt__|_lt_|ldtag_cl$)/i.test(name);
+    document.cookie.split(';').forEach(function (entry) {
+      const name = entry.split('=')[0].trim();
+      if (!isLineKey(name)) return;
+      ['', window.location.hostname, '.' + window.location.hostname, 'decode.com.tw', '.decode.com.tw'].forEach(function (domain) {
+        ['/', window.location.pathname].forEach(function (path) {
+          document.cookie = name + '=; Max-Age=0; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=' + path +
+            (domain ? '; domain=' + domain : '') + '; SameSite=Lax';
+        });
+      });
+    });
+    [() => window.localStorage, () => window.sessionStorage].forEach(function (getStorage) {
+      try {
+        const storage = getStorage();
+        Object.keys(storage).filter(isLineKey).forEach(name => storage.removeItem(name));
+      } catch (_) { /* Storage may be unavailable. */ }
+    });
+  }
+
+  function isCreativePlus() {
+    return /^\/creative_plus(?:\/index\.html|\/)?$/.test(window.location.pathname);
+  }
+
+  function sendLineEvent(type) {
+    if (!canTrack() || !lineStarted || typeof window._lt !== 'function' || lineEventsSent.has(type)) return;
+    lineEventsSent.add(type);
+    // Supplied LINE custom/conversion code; once per page and event type.
+    window._lt('send', 'cv', {type: type}, [LINE_TAG_ID]);
+  }
+
+  function startLineTag() {
+    if (!canTrack() || lineStarted) return;
+    // Never initialize a second LINE SDK in an already instrumented document.
+    if (typeof window._lt === 'function' || document.querySelector('script[src*="d.line-scdn.net/n/line_tag/"]')) return;
+    // LINE Tag Base Code (supplied by DECODE); no noscript pixel because it would bypass opt-in.
+    (function(g,d,o){
+      g._ltq=g._ltq||[];g._lt=g._lt||function(){g._ltq.push(arguments)};
+      var h='https://d.line-scdn.net';
+      var s=d.createElement('script');s.async=1;
+      s.src=o||h+'/n/line_tag/public/release/v1/lt.js';
+      var t=d.getElementsByTagName('script')[0];t.parentNode.insertBefore(s,t);
+    })(window, document);
+    window._lt('init', {customerType: 'lap', tagId: LINE_TAG_ID});
+    window._lt('send', 'pv', [LINE_TAG_ID]);
+    lineStarted = true;
+    if (isCreativePlus()) sendLineEvent('ViewItemDetail');
+  }
+
   function showBanner(show) {
     const banner = document.getElementById('decode-consent-banner');
     if (banner) banner.hidden = !show;
@@ -135,12 +198,13 @@
 
   function setChoice(value) {
     if (value !== 'accepted' && value !== 'rejected') return;
-    const wasTracking = pixelStarted || gtmStarted || typeof window.fbq === 'function';
+    const wasTracking = pixelStarted || gtmStarted || lineStarted || typeof window.fbq === 'function' || typeof window._lt === 'function';
     choice = value;
     storeChoice(value);
     if (value === 'accepted') {
       startPixel();
       startGoogleTagManager();
+      startLineTag();
       showBanner(false);
     } else {
       removeMetaCookies();
@@ -151,6 +215,7 @@
         ad_personalization: 'denied'
       });
       removeGoogleCookies();
+      removeLineStorage();
       if (wasTracking) {
         // Fully stop the third-party SDK on this page after withdrawal of consent.
         window.location.reload();
@@ -188,6 +253,7 @@
     } else if (link.getAttribute('href')?.toLowerCase().startsWith('mailto:contact@decode.com.tw')) {
       sendEvent('track', 'Contact', {contact_method: 'email'});
       sendGtmEvent('decode_email_click', {contact_method: 'email'});
+      sendLineEvent('Conversion');
     } else if (link.href === 'https://www.instagram.com/decode.tw/' ||
                link.href === 'https://www.instagram.com/decode.tw') {
       sendEvent('trackCustom', 'InstagramClick', {
@@ -202,14 +268,18 @@
   }
 
   choice = readChoice();
-  if (choice !== 'accepted') removeMetaCookies();
+  if (choice !== 'accepted') { removeMetaCookies(); removeGoogleCookies(); removeLineStorage(); }
 
   function init() {
     document.addEventListener('click', onClick);
+    document.addEventListener('decode:creative-plus-calculated', function () {
+      if (isCreativePlus()) sendLineEvent('CustomEvent');
+    });
     showBanner(choice === 'unset');
     if (choice === 'accepted') {
       startPixel();
       startGoogleTagManager();
+      startLineTag();
     }
   }
 
