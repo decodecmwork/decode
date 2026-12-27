@@ -19,17 +19,17 @@
 
   function readChoice() {
     try {
-      let value = JSON.parse(window.localStorage.getItem(KEY) || 'null');
-      // Previous refusals remain respected. Previous acceptances did not include LINE.
-      if (!value) {
-        const previous = JSON.parse(window.localStorage.getItem(PREVIOUS_KEY) || 'null');
-        if (previous?.status === 'rejected') value = previous;
-      }
-      const age = Date.now() - Date.parse(value && value.updatedAt);
-      if ((value && (value.status === 'accepted' || value.status === 'rejected')) &&
-          Number.isFinite(age) && age >= 0 && age < VALID_FOR) {
-        return value.status;
-      }
+      const value = JSON.parse(window.localStorage.getItem(KEY) || 'null');
+      const previous = JSON.parse(window.localStorage.getItem(PREVIOUS_KEY) || 'null');
+      const isValid = entry => {
+        const age = Date.now() - Date.parse(entry && entry.updatedAt);
+        return entry && (entry.status === 'accepted' || entry.status === 'rejected') &&
+          Number.isFinite(age) && age >= 0 && age < VALID_FOR;
+      };
+      // A refusal made on a still-cached v2 page must override an older v3 opt-in.
+      if (isValid(previous) && previous.status === 'rejected' &&
+          (!isValid(value) || Date.parse(previous.updatedAt) > Date.parse(value.updatedAt))) return 'rejected';
+      if (isValid(value)) return value.status;
     } catch (_) { /* localStorage may be unavailable; default to no tracking */ }
     return 'unset';
   }
@@ -272,6 +272,17 @@
 
   function init() {
     document.addEventListener('click', onClick);
+    // A withdrawal in another tab or an older cached page must stop this tab too.
+    window.addEventListener('storage', function (event) {
+      if ((event.key === KEY || event.key === PREVIOUS_KEY || event.key === null) &&
+          choice === 'accepted' && readChoice() !== 'accepted') {
+        choice = 'rejected';
+        removeMetaCookies();
+        removeGoogleCookies();
+        removeLineStorage();
+        window.location.reload();
+      }
+    });
     document.addEventListener('decode:creative-plus-calculated', function () {
       if (isCreativePlus()) sendLineEvent('CustomEvent');
     });
