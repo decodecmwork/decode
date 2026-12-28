@@ -9,6 +9,8 @@
   const lineOnly = document.currentScript?.hasAttribute('data-line-only') === true;
   let lineStarted = false;
   const lineEventsSent = new Set();
+  // V2.1: one intent event per document, aligned across the three platforms.
+  const intentEventsSent = new Set();
   const VALID_FOR = 180 * 24 * 60 * 60 * 1000;
   // DECODE-owned GTM container. It loads strictly after new, explicit consent.
   // Existing Meta-only opt-ins must be reconfirmed for newly added Google analytics.
@@ -166,6 +168,12 @@
     return /^\/creative_plus(?:\/index\.html|\/)?$/.test(window.location.pathname);
   }
 
+  function sendIntentOnce(name, callback) {
+    if (!canTrack() || intentEventsSent.has(name)) return;
+    intentEventsSent.add(name);
+    callback();
+  }
+
   function sendLineEvent(type) {
     if (!canTrack() || !lineStarted || typeof window._lt !== 'function' || lineEventsSent.has(type)) return;
     lineEventsSent.add(type);
@@ -251,9 +259,12 @@
       sendEvent('trackCustom', 'ContactSectionClick');
       sendGtmEvent('decode_contact_section_click', {section: 'contact'});
     } else if (link.getAttribute('href')?.toLowerCase().startsWith('mailto:contact@decode.com.tw')) {
-      sendEvent('track', 'Contact', {contact_method: 'email'});
-      sendGtmEvent('decode_email_click', {contact_method: 'email'});
-      sendLineEvent('Conversion');
+      sendIntentOnce('email', function () {
+        const service = isCreativePlus() ? 'creative_plus' : 'general';
+        sendEvent('track', 'Contact', {contact_method: 'email', service: service});
+        sendGtmEvent('decode_email_click', {contact_method: 'email', service: service});
+        sendLineEvent('Conversion');
+      });
     } else if (link.href === 'https://www.instagram.com/decode.tw/' ||
                link.href === 'https://www.instagram.com/decode.tw') {
       sendEvent('trackCustom', 'InstagramClick', {
@@ -277,6 +288,10 @@
       if ((event.key === KEY || event.key === PREVIOUS_KEY || event.key === null) &&
           choice === 'accepted' && readChoice() !== 'accepted') {
         choice = 'rejected';
+        window.gtag('consent', 'update', {
+          analytics_storage: 'denied', ad_storage: 'denied',
+          ad_user_data: 'denied', ad_personalization: 'denied'
+        });
         removeMetaCookies();
         removeGoogleCookies();
         removeLineStorage();
@@ -284,7 +299,12 @@
       }
     });
     document.addEventListener('decode:creative-plus-calculated', function () {
-      if (isCreativePlus()) sendLineEvent('CustomEvent');
+      if (!isCreativePlus()) return;
+      sendIntentOnce('creative_plus_calculated', function () {
+        sendEvent('trackCustom', 'CreativePlusCalculator', {service: 'creative_plus'});
+        sendGtmEvent('decode_creative_plus_calculated', {service: 'creative_plus'});
+        sendLineEvent('CustomEvent');
+      });
     });
     showBanner(choice === 'unset');
     if (choice === 'accepted') {
